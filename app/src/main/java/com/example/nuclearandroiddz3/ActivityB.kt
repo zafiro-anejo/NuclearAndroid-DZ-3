@@ -1,6 +1,8 @@
 package com.example.nuclearandroiddz3
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,6 +20,11 @@ class ActivityB : AppCompatActivity() {
             insets
         }
 
-    }
+        val buttonOpenActivityC: Button = findViewById(R.id.open_activityС)
 
+        buttonOpenActivityC.setOnClickListener {
+            val intent = Intent(this, ActivityC::class.java)
+            startActivity(intent)
+        }
+    }
 }

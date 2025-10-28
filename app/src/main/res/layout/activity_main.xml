@@ -4,6 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
+    android:keepScreenOn="true"
     android:background="@color/red"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -13,16 +14,18 @@
         android:id="@+id/color_hex_text_area"
         android:layout_width="200dp"
         android:layout_height="50dp"
+        android:autofillHints=""
         android:gravity="center"
         android:inputType="text"
         android:text="Paste Hex here"
+        android:textColor="#000000"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.234"
-        tools:ignore="HardcodedText" />
+        tools:ignore="HardcodedText,LabelFor" />
 
     <Button
         android:id="@+id/generate_color"

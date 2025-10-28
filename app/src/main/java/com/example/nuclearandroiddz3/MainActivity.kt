@@ -7,10 +7,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import android.graphics.Color
+import android.os.Build
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
-
 import kotlin.random.Random
 import androidx.core.graphics.toColorInt
 import androidx.core.widget.doAfterTextChanged
@@ -19,6 +21,16 @@ import androidx.core.widget.doAfterTextChanged
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            WindowManager.LayoutParams.FLAG_SECURE
+        )
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        }
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -34,15 +46,17 @@ class MainActivity : AppCompatActivity() {
 
 
         colorTextArea.doAfterTextChanged { text ->
+            val inputHexString = text?.toString() ?: ""
+
             try {
-                text?.toString()?.takeIf {
-                    it.matches(Regex("^#?[0-9A-Fa-f]{6,8}$"))
-                }?.let { colorString ->
-                    val color = colorString.toColorInt()
+                if (inputHexString.matches(Regex("^#[0-9A-Fa-f]{6,8}$"))) {
+                    val color = inputHexString.toColorInt()
                     constraintLayoutBackground.setBackgroundColor(color)
+                } else if (inputHexString.isNotEmpty()) {
+                    showToastMessage("Invalid HEX format or value!")
                 }
-            } catch (e: IllegalArgumentException) {
-                println(e)
+            } catch (e: Exception) {
+                showToastMessage("Error: $e")
             }
         }
 
@@ -76,5 +90,9 @@ class MainActivity : AppCompatActivity() {
         val blue = Color.blue(color)
 
         return String.format("#%02X%02X%02X", red, green, blue)
+    }
+
+    fun showToastMessage(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 }
